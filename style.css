@@ -1,0 +1,644 @@
+
+/* =====================================
+   1. GENERAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4ff;
+    color: #1e293b;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   2. HEADINGS
+===================================== */
+
+h1 {
+    text-align: center;
+    color: #2563eb;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #1d4ed8;
+    margin: 25px 0 15px;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   3. WELCOME HEADER
+===================================== */
+
+.welcome-header {
+    background: linear-gradient(120deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+}
+
+.welcome-header h1 {
+    color: white;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.welcome-header p {
+    color: #e0e7ff;
+}
+
+.welcome-icon {
+    font-size: 55px;
+}
+
+/* =====================================
+   4. TOP CONTROLS
+===================================== */
+
+.top-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+#darkModeBtn {
+    background: #1e293b;
+}
+
+#darkModeBtn:hover {
+    background: #334155;
+}
+
+/* =====================================
+   5. SECTIONS
+===================================== */
+
+section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.07);
+}
+
+/* =====================================
+   6. DASHBOARD CARDS
+===================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.card {
+    background: linear-gradient(135deg, #2563eb, #6366f1);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.card:nth-child(2) {
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+}
+
+.card:nth-child(3) {
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.25);
+}
+
+.card h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: white;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+/* =====================================
+   7. INPUTS AND SELECT BOXES
+===================================== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #f8faff;
+    color: #1e293b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
+}
+
+/* =====================================
+   8. BUTTONS
+===================================== */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin: 6px 4px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   9. TODAY'S STUDY SCHEDULE
+===================================== */
+
+.schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.schedule p {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    transition: 0.3s;
+}
+
+.schedule p:hover {
+    background: #dbeafe;
+    transform: translateY(-4px);
+}
+
+/* =====================================
+   10. TIMETABLE
+===================================== */
+
+.timetable-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    background: #f8faff;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #dbeafe;
+}
+
+.timetable-form input {
+    width: 100%;
+    margin: 0;
+}
+
+.timetable-form button {
+    width: 100%;
+    margin: 0;
+    padding: 13px;
+}
+
+#scheduleList {
+    margin-top: 20px;
+}
+
+#scheduleList > div {
+    background: #eff6ff;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+}
+
+/* =====================================
+   11. TASK MANAGEMENT
+===================================== */
+
+#taskList {
+    margin-top: 25px;
+}
+
+.task-item {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-left: 6px solid #2563eb;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    transition: 0.3s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+}
+
+.task-item h3 {
+    color: #1d4ed8;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.task-item p {
+    color: #475569;
+    margin: 6px 0;
+}
+
+.task-item button {
+    margin-top: 12px;
+}
+
+#searchInput,
+#taskFilter {
+    max-width: 450px;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   12. DEADLINE REMINDERS
+===================================== */
+
+#deadlineReminders {
+    background: #eff6ff;
+    padding: 20px;
+    border-radius: 14px;
+    border-left: 5px solid #2563eb;
+    margin-top: 15px;
+    color: #1e40af;
+    line-height: 2;
+}
+
+/* =====================================
+   13. POMODORO TIMER
+===================================== */
+
+.timer-container {
+    background: linear-gradient(135deg, #eff6ff, #ede9fe);
+    padding: 35px 20px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 550px;
+    margin: 20px auto;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+}
+
+#timer {
+    color: #2563eb;
+    font-size: 65px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.timer-container p {
+    color: #475569;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.timer-container button {
+    min-width: 90px;
+    margin: 6px;
+    padding: 12px 20px;
+}
+
+/* =====================================
+   14. DAILY STUDY GOAL
+===================================== */
+
+.goal-section {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #dbeafe;
+    max-width: 650px;
+}
+
+.goal-section input {
+    background: white;
+    margin-bottom: 12px;
+}
+
+.goal-section button {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+}
+
+#goalResult {
+    color: #2563eb;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* =====================================
+   15. STUDY PROGRESS
+===================================== */
+
+.progress-container {
+    width: 100%;
+    height: 25px;
+    background: #dbeafe;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #8b5cf6);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+#progressText {
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* =====================================
+   16. ABOUT SECTION
+===================================== */
+
+.about-section {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border: 1px solid #dbeafe;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.about-section h2 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.about-section h3 {
+    color: #4f46e5;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.about-section p {
+    color: #475569;
+    line-height: 1.8;
+}
+
+.about-section ul {
+    padding-left: 25px;
+    line-height: 2;
+    color: #475569;
+}
+
+/* =====================================
+   17. FOOTER
+===================================== */
+
+.footer {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+    border-radius: 14px;
+}
+
+.footer p {
+    color: white;
+}
+
+/* =====================================
+   18. DARK MODE
+===================================== */
+
+.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+.dark-mode section {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+.dark-mode h2 {
+    color: #93c5fd;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+.dark-mode input::placeholder {
+    color: #cbd5e1;
+}
+
+.dark-mode .schedule p {
+    background: #334155;
+    color: #bfdbfe;
+}
+
+.dark-mode .timetable-form {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.dark-mode #scheduleList > div {
+    background: #334155;
+    color: white;
+}
+
+.dark-mode .task-item {
+    background: #1e293b;
+    border-color: #475569;
+    border-left-color: #60a5fa;
+}
+
+.dark-mode .task-item h3 {
+    color: #93c5fd;
+}
+
+.dark-mode .task-item p {
+    color: #e2e8f0;
+}
+
+.dark-mode .timer-container {
+    background: linear-gradient(135deg, #1e293b, #312e81);
+    border-color: #475569;
+}
+
+.dark-mode #timer {
+    color: #93c5fd;
+}
+
+.dark-mode .timer-container p {
+    color: #e2e8f0;
+}
+
+.dark-mode .goal-section {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.dark-mode .goal-section input {
+    background: #334155;
+    color: white;
+}
+
+.dark-mode #goalResult,
+.dark-mode #progressText {
+    color: #93c5fd;
+}
+
+.dark-mode .progress-container {
+    background: #334155;
+}
+
+.dark-mode #deadlineReminders {
+    background: #334155;
+    color: #bfdbfe;
+}
+
+.dark-mode .about-section {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.dark-mode .about-section p,
+.dark-mode .about-section ul {
+    color: #e2e8f0;
+}
+
+.dark-mode .about-section h3 {
+    color: #a5b4fc;
+}
+
+/* =====================================
+   19. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #timer {
+        font-size: 52px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .welcome-header {
+        padding: 20px;
+    }
+
+    .welcome-header h1 {
+        font-size: 24px;
+    }
+
+    .welcome-icon {
+        font-size: 35px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule {
+        grid-template-columns: 1fr;
+    }
+
+    .timetable-form {
+        grid-template-columns: 1fr;
+    }
+
+    .timer-container {
+        padding: 25px 12px;
+    }
+
+    #timer {
+        font-size: 45px;
+    }
+
+    .about-section {
+        padding: 20px;
+    }
+
+    .footer {
+        padding: 16px;
+    }
+
+    .task-item {
+        padding: 16px;
+    }
+}

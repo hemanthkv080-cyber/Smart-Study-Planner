@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- WELCOME HEADER -->
+    <header class="welcome-header">
+
+        <div>
+            <h1>Smart Study Planner</h1>
+
+            <p>
+                Welcome back! Organize your studies
+                and achieve your goals.
+            </p>
+        </div>
+
+        <div class="welcome-icon">📚</div>
+
+    </header>
+
+    <!-- DARK MODE BUTTON -->
+    <div class="top-controls">
+        <button id="darkModeBtn" onclick="toggleDarkMode()">
+            🌙 Dark Mode
+        </button>
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <section>
+
+        <h2>Welcome to Your Dashboard!</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>📚 Total Subjects</h3>
+                <p id="totalSubjects">0</p>
+            </div>
+
+            <div class="card">
+                <h3>⏳ Pending Tasks</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>✅ Completed Tasks</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TODAY'S STUDY SCHEDULE -->
+    <section>
+
+        <h2>Today's Study Schedule</h2>
+
+        <div class="schedule">
+
+            <p>🕘 9:00 AM - Mathematics</p>
+            <p>🕚 11:00 AM - Physics</p>
+            <p>🕑 2:00 PM - Programming</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUBJECT-WISE TIMETABLE -->
+    <section>
+
+        <h2>My Study Timetable</h2>
+
+        <div class="timetable-form">
+
+            <input
+                type="text"
+                id="scheduleSubject"
+                placeholder="Enter subject"
+            >
+
+            <input
+                type="time"
+                id="studyTime"
+            >
+
+            <input
+                type="text"
+                id="studyTopic"
+                placeholder="Enter topic"
+            >
+
+            <button onclick="addSchedule()">
+                Add Schedule
+            </button>
+
+            <button onclick="downloadTimetable()">
+                Download Timetable
+            </button>
+
+        </div>
+
+        <div id="scheduleList"></div>
+
+    </section>
+
+
+    <!-- TASK MANAGEMENT -->
+    <section>
+
+        <h2>My Study Tasks</h2>
+
+        <div class="task-form">
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Enter subject"
+            >
+
+            <input
+                type="text"
+                id="task"
+                placeholder="Enter study task"
+            >
+
+            <input
+                type="date"
+                id="deadline"
+            >
+
+            <select id="priority">
+
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+
+            </select>
+
+            <button onclick="addTask()">
+                Add Task
+            </button>
+
+        </div>
+
+        <!-- SEARCH TASKS -->
+        <h2>Search Tasks</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by subject or task..."
+            oninput="searchTasks()"
+        >
+
+        <!-- FILTER TASKS -->
+        <h2>Filter Tasks</h2>
+
+        <select
+            id="taskFilter"
+            onchange="filterTasks()"
+        >
+
+            <option value="all">All Tasks</option>
+            <option value="pending">Pending Tasks</option>
+            <option value="completed">Completed Tasks</option>
+
+        </select>
+
+        <!-- TASK LIST -->
+        <div id="taskList"></div>
+
+        <!-- REPORT BUTTONS -->
+        <h2>Study Report</h2>
+
+        <button onclick="downloadReport()">
+            📥 Download Study Report
+        </button>
+
+        <button onclick="clearAllTasks()">
+            Clear All Tasks
+        </button>
+
+    </section>
+
+
+    <!-- DEADLINE REMINDERS -->
+    <section>
+
+        <h2>Deadline Reminders</h2>
+
+        <div id="deadlineReminders"></div>
+
+    </section>
+
+
+    <!-- POMODORO TIMER -->
+    <section>
+
+        <h2>Pomodoro Study Timer</h2>
+
+        <div class="timer-container">
+
+            <h1 id="timer">25:00</h1>
+
+            <p>Focus on your studies!</p>
+
+            <button onclick="startTimer()">
+                ▶ Start
+            </button>
+
+            <button onclick="pauseTimer()">
+                ⏸ Pause
+            </button>
+
+            <button onclick="resetTimer()">
+                ↻ Reset
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY STUDY GOAL -->
+    <section>
+
+        <h2>Daily Study Goal</h2>
+
+        <div class="goal-section">
+
+            <input
+                type="number"
+                id="studyGoal"
+                placeholder="Goal in minutes"
+            >
+
+            <input
+                type="number"
+                id="studiedMinutes"
+                placeholder="Minutes studied"
+            >
+
+            <button onclick="saveGoal()">
+                Save Goal
+            </button>
+
+            <p id="goalResult">
+                Set your daily study goal!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDY PROGRESS -->
+    <section>
+
+        <h2>Study Progress</h2>
+
+        <div class="progress-container">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <p id="progressText">
+            0% Completed
+        </p>
+
+    </section>
+
+
+    <!-- ABOUT PROJECT -->
+    <section class="about-section">
+
+        <h2>About Smart Study Planner</h2>
+
+        <p>
+            Smart Study Planner is a web-based application
+            designed to help students organize their studies,
+            manage daily tasks, and track their academic progress.
+        </p>
+
+        <h3>Project Objectives</h3>
+
+        <ul>
+
+            <li>Manage daily study tasks.</li>
+
+            <li>Organize subject-wise timetables.</li>
+
+            <li>Track completed and pending tasks.</li>
+
+            <li>Set daily study goals.</li>
+
+            <li>Manage study time using a Pomodoro timer.</li>
+
+        </ul>
+
+        <h3>Technologies Used</h3>
+
+        <p>
+            HTML, CSS, JavaScript and Local Storage
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Smart Study Planner |
+            Designed for Students
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
